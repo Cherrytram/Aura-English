@@ -1529,7 +1529,8 @@ const emptyCloud = () => ({ v: 2, session: null, seq: 0, teacher: { name: '' }, 
 const niceErr = e => { const m = (e && (e.message || e.error_description)) || String(e); if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'Không kết nối được mạng'; if (/duplicate|unique/i.test(m)) return 'Dữ liệu bị trùng (tên lớp hoặc Student ID đã có)'; return m; };
 
 async function callFn(name, body) {
-  const { data, error } = await sb.functions.invoke(name, { body });
+ const FN = { 'manage-students': 'smart-task', 'submit-assignment': 'quick-handler' };
+const { data, error } = await sb.functions.invoke(FN[name] || name, { body });
   if (error) { let msg = error.message; try { const j = await error.context.json(); if (j && j.error) msg = j.error; } catch (e) {} throw new Error(msg); }
   if (data && data.error) throw new Error(data.error);
   return data;
